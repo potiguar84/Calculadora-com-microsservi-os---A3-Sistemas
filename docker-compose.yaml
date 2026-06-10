@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  servidor-central:
+    build: ./central
+    ports:
+      - "3000:3000"
+    depends_on:
+      - soma
+      # - subtracao
+      # - multiplicacao
+      # - divisao
+    networks:
+      - calculadora-net
+
+  soma:
+    build: ./services/soma
+    ports:
+      - "3001:3001"
+    networks:
+      - calculadora-net
+
+  # subtracao:
+  #   build: ./services/subtracao
+  #   ports:
+  #     - "3002:3002"
+  #   networks:
+  #     - calculadora-net
+
+  # multiplicacao:
+  #   build: ./services/multiplicacao
+  #   ports:
+  #     - "3003:3003"
+  #   networks:
+  #     - calculadora-net
+
+  # divisao:
+  #   build: ./services/divisao
+  #   ports:
+  #     - "3004:3004"
+  #   networks:
+  #     - calculadora-net
+
+networks:
+  calculadora-net:
+    driver: bridge

@@ -1,0 +1,12 @@
+{
+  "name": "modulo-soma",
+  "version": "1.0.0",
+  "description": "Modulo de soma",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

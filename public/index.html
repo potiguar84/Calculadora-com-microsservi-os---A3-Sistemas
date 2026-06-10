@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Distribuída</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora Distribuída</h1>
+        <p class="subtitle">Microserviços em ação</p>
+        
+        <div class="calculator">
+            <div class="inputs">
+                <input type="number" id="num1" placeholder="Número 1">
+                <input type="number" id="num2" placeholder="Número 2">
+            </div>
+            
+            <div class="operations">
+                <button onclick="calcular('soma')" class="op-btn">➕ Soma</button>
+                <button onclick="calcular('subtracao')" class="op-btn">➖ Subtração</button>
+                <button onclick="calcular('multiplicacao')" class="op-btn">✖️ Multiplicação</button>
+                <button onclick="calcular('divisao')" class="op-btn">➗ Divisão</button>
+            </div>
+            
+            <div class="result" id="result">
+                <h3>Resultado:</h3>
+                <div id="resultValue">-</div>
+            </div>
+            
+            <div class="status" id="status">
+                <h3>Status dos Serviços:</h3>
+                <div class="status-grid" id="statusGrid">
+                    <div class="status-item">Soma: <span id="status-soma">🔍 Verificando...</span></div>
+                    <div class="status-item">Subtração: <span id="status-subtracao">🔍 Verificando...</span></div>
+                    <div class="status-item">Multiplicação: <span id="status-multiplicacao">🔍 Verificando...</span></div>
+                    <div class="status-item">Divisão: <span id="status-divisao">🔍 Verificando...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
