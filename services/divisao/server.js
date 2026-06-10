@@ -6,6 +6,7 @@ app.use(express.json());
 
 app.post('/dividir', (req, res) => {
     const { num1, num2 } = req.body;
+    console.log(`Divisando ${num1} / ${num2}`)
 
     if (num1 === undefined || num2 === undefined) {
         return res.status(400).json({ error: 'Dois números são obrigatórios' });
