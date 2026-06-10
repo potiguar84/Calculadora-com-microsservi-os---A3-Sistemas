@@ -1,16 +1,18 @@
 const express = require('express');
 const path = require('path');
 const axios = require('axios');
+const cors = require('cors');
 
 const app = express();
+app.use(cors('*'));
 const PORT = 3000;
 
 // Configurações dos microserviços
 const services = {
-    soma: { url: 'http://servico-soma:3001/somar', port: 3001 },
-    subtracao: { url: 'http://servico-subtracao:3002/subtrair', port: 3002 },
-    multiplicacao: { url: 'http://servico-multiplicacao:3003/multiplicar', port: 3003 },
-    divisao: { url: 'http://servico-divisao:3004/dividir', port: 3004 }
+    soma: { url: 'http://soma:3001/somar', port: 3001 },
+    subtracao: { url: 'http://subtracao:3002/subtrair', port: 3002 },
+    multiplicacao: { url: 'http://multiplicacao:3003/multiplicar', port: 3003 },
+    divisao: { url: 'http://divisao:3004/dividir', port: 3004 }
 };
 
 app.use(express.json());

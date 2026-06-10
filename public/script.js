@@ -13,7 +13,7 @@ async function calcular(operacao) {
     resultDiv.style.color = '#667eea';
     
     try {
-        const response = await fetch('/api/calcular', {
+        const response = await fetch('http://localhost:3000/api/calcular', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -42,7 +42,7 @@ async function calcular(operacao) {
 
 async function atualizarStatus() {
     try {
-        const response = await fetch('/api/health');
+        const response = await fetch('http://localhost:3000/api/health');
         const status = await response.json();
         
         for (const [servico, estado] of Object.entries(status)) {
@@ -58,5 +58,5 @@ async function atualizarStatus() {
 }
 
 // Atualizar status a cada 5 segundos
-setInterval(atualizarStatus, 5000);
+setInterval(atualizarStatus, 10000);
 atualizarStatus();
